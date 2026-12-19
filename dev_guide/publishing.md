@@ -56,16 +56,18 @@ If you are unsure of which publishing platform to use for your datapack(s), it i
 - The contents of the repository should be the datapack itself (`pack.mcmeta` at the top level in the repository).
 
 #### README.md
-- The repository should have a `README.md` that (at minimum) includes the following:
+- The repository should have a `README.md` that includes (but is not limited to) the following:
     - The [SlimeCore badge](#the-slimecore-badge).
     - The datapack's display name ([`display.name`](./full_guide.md#display) manifest key).
     - The datapack's ID in the format `<author id>.<pack id>`.
-    - A link/reference to the datapack's main info page ([`display.links.info`](./full_guide.md#display) manifest key).
-    - If the datapack is intended as a [SlimeCore frontend](../admin_guide/key_concepts.md#frontend-datapacks), its dependencies, their versions, and download/version links should be explicitly provided.
+    - A link to the datapack's info page ([`display.links.info`](./full_guide.md#display) manifest key) if applicable.
+    - If the datapack is intended as a [SlimeCore frontend](../admin_guide/key_concepts.md#frontend-datapacks):
+        - Dependencies, their versions, and download/version links should be explicitly provided.
 
-#### Docs/Wiki Page
-- For datapacks with simple documentation needs, a `docs/` folder may be created for user/developer documentation in markdown format.
-- For datapacks with larger documentation/wiki needs, you may alternatively link to an external page in the `README.md`.
+#### Info/Wiki Page
+- Datapack repositories should have a [Wiki Page](https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages), and the datapack's [`display.links.info`](./full_guide.md#display) manifest key should point to this page.
+- For datapacks with minimal docs/info needs, it may be sufficient to instead include such information entirely within the `README.md` file.
+
 
 #### Releases
 - Each public version of the datapack should have its own GitHub tagged release.
