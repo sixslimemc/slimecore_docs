@@ -52,7 +52,7 @@ If you are unsure of which publishing platform to use for your datapack(s), it i
 
 - Your datapack should have its own repository.
 - Ideally, your profile (or organization) name should match your [`author_id`](./full_guide.md#author_id).
-- If your publishing profile/organization *does* match your `author_id`, then the repository name should match the [`pack_id`](./full_guide.md#pack_id)
+    - If your publishing profile/organization *does* match your `author_id`, then the repository name should match the [`pack_id`](./full_guide.md#pack_id)
     - If your publishing profile/organziation *does not* match your `author_id`, then the repository name should match the format `<author_id>.<pack_id>`.
 - The contents of the repository should be the *datapack itself* (`pack.mcmeta` should be at the top level in the repository).
 
