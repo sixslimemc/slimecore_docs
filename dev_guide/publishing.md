@@ -46,6 +46,8 @@ Below are guidelines for the following common publishing platforms:
 
 If you are unsure of which publishing platform to use for your datapack(s), it is recommended to use one of these.
 
+> To re-iterate, these are **guidelines**, not strict rules. You should present and publish your datapack as you see fit and reasonable.
+
 ### GitHub
 
 #### Repository Organization
