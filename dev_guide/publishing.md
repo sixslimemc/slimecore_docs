@@ -53,7 +53,7 @@ If you are unsure of which publishing platform to use for your datapack(s), it i
 #### Repository Organization
 
 - One repository per datapack.
-- Your publishing GitHub profile/organization name should matche your [`author_id`](./full_guide.md#author_id)--though it is understood this is not always possible/feasable.
+- Your publishing GitHub profile/organization name should matche your [`author_id`](./full_guide.md#author_id)--though it is understood this is not always possible/ideal.
 - If your publishing profile/organization name *does* match your `author_id`, then the repository name should just be the datapack's [`pack_id`](./full_guide.md#pack_id); otherwise, the repository name should be in the format `<author_id>.<pack_id>`.
 - The contents of the repository should be the datapack itself (`pack.mcmeta` at the top level in the repository).
 
