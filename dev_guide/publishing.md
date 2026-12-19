@@ -1,27 +1,25 @@
 # Publishing
 
-Guidelines and helpful information related to publishing.
+Guidelines and information related to publishing SlimeCore-loaded datapacks.
 
-- [General Guidelines](#general-guidelines)
+- [Guidelines](#general-guidelines)
 - [The `url` Manifest Key](#the-url-manifest-key)
 - [The SlimeCore Badge](#the-slimecore-badge)
 - [Publishing With GitHub](#publishing-with-github)
 - [Publishing With Modrinth](#publishing-with-modrinth)
 
-## General Guidelines
+## Guidelines
 
-SlimeCore supports a **decentralized** datapack publishing and distribution model, meaning you are free to use any service or method you'd like to publish and/or distribute your datapack, as long as you can provide a valid [`url`](#the-url-manifest-key) manifest key.
+SlimeCore supports a **decentralized** datapack publishing model, meaning you are free to use any platform or method to publish, present, and distribute your datapack, as long you can properly populate the [`url`](#the-url-manifest-key) manifest key.
 
-While not strictly required, it benefits the user to include the following in your datapack's primary information/landing page:
-- The [SlimeCore badge](#the-slimecore-badge) or some indication that your datapack requires SlimeCore (and its required version).
+With that said, it is strongly recommended to include the following in your datapack's primary information/landing page:
+- The [SlimeCore badge](#the-slimecore-badge), or some indication that your datapack is SlimeCore-loaded (and the required SlimeCore version).
 - The datapack's display name ([`display.name`](./full_guide.md#display) manifest key).
-- The datapack's ID in the format `<author id>.<pack id>`.
-- *If the datapack is intended as a [SlimeCore frontend](../admin_guide/key_concepts.md#frontend-datapacks):*
+- The datapack's "identifier", in the format `<author_id>.<pack_id>`.
+- If the datapack is intended as a [SlimeCore frontend](../admin_guide/key_concepts.md#frontend-datapacks):
     - The datapack's dependencies, their version requirements, and their download (or versions/releases) links should be explicitly provided.
 
-Aside from that, how you present, distribute, and publish your datapack is entirely up to you.
-
-*If using GitHub or Modrinth as publishing platforms, see their respective sections on this page ([GitHub](#publishing-with-github), [Modrinth](#publishing-with-modrinth)) for platform-specific guidelines.*
+See [Publishing Platforms](#publishing-platforms) for platform-specific guidelines.
 
 ## The `url` Manifest Key
 
@@ -35,21 +33,28 @@ If your primary publishing platform gives you control over the direct download U
 
 ## The SlimeCore Badge
 
-The SlimeCore badge is a simple markdown badge that is used to indicate that your datapack is SlimeCore-loaded, as well as the SlimeCore version required to load it.
-
-The version of the SlimeCore badge used should match the version specified by your datapack's `loader_version` manifest key. 
+The SlimeCore badge is a simple markdown badge that is used to indicate that your datapack is SlimeCore-loaded, as well as the SlimeCore version required to load it. The version of the SlimeCore badge used should match the version specified by your datapack's `loader_version` manifest key. 
 
 The badge can be copied-and-pasted from [here](../BADGE.md). \
 *The version of this badge will correspond to the SlimeCore version that these docs pertain to; see [releases](https://github.com/sixslimemc/slimecore_docs/releases) for all versions.*
 
-## Publishing With GitHub
+## Publishing Platforms
 
-The following are recommended guidelines if using GitHub as a publishing platform.
+Below are guidelines for the following common publishing platforms:
+- GitHub
+- Modrinth
 
-#### Repositories
-- Each datapack should have its own repository.
-- The contents of the repository should be the datapack itself (`pack.mcmeta` should be at the top level in the repository). 
-- The name of the repository should be in the format `<author id>.<pack id>` or alternatively just `<pack id>` if the owning GitHub profile/organization name matches the datapack's author ID.
+If you are unsure of which publishing platform to use for your datapack(s), it is recommended to use one of these.
+
+### GitHub
+
+#### Repository Organization
+
+- Your datapack should have its own repository.
+- Ideally, your profile (or organization) name should match your [`author_id`](./full_guide.md#author_id).
+- If your publishing profile/organization *does* match your `author_id`, then the repository name should match the [`pack_id`](./full_guide.md#pack_id)
+    - If your publishing profile/organziation *does not* match your `author_id`, then the repository name should match the format `<author_id>.<pack_id>`.
+- The contents of the repository should be the *datapack itself* (`pack.mcmeta` should be at the top level in the repository).
 
 #### README.md
 - The repository should have a `README.md` that includes the following:
