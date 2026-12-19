@@ -51,18 +51,19 @@ If you are unsure of which publishing platform to use for your datapack(s), it i
 #### Repository Organization
 
 - One repository per datapack.
-- Ideally, your publishing profile/organization name matches your [`author_id`](./full_guide.md#author_id).
-- If your publishing profile/organization name *does* match your `author_id`, then the repository name should match the datapack's [`pack_id`](./full_guide.md#pack_id)--otherwise, the repository name should be in the format `<author_id>.<pack_id>`.
-- The contents of the repository should be the *datapack itself* (`pack.mcmeta` should be at the top level in the repository).
+- Ideally, your publishing GitHub profile/organization name matches your [`author_id`](./full_guide.md#author_id).
+- If your publishing profile/organization name *does* match your `author_id`, then the repository name should just be the datapack's [`pack_id`](./full_guide.md#pack_id); otherwise, the repository name should be in the format `<author_id>.<pack_id>`.
+- The contents of the repository should be the datapack itself (`pack.mcmeta` at the top level in the repository).
 
 #### README.md
-- The repository should have a `README.md` that includes the following:
+- The repository should have a `README.md` that includes (at minimum) the following:
     - The [SlimeCore badge](#the-slimecore-badge).
     - The datapack's display name ([`display.name`](./full_guide.md#display) manifest key).
     - The datapack's ID in the format `<author id>.<pack id>`.
+    - A link/reference to the datapack's main info page ([`display.links.info`](./full_guide.md#display) manifest key).
     - If the datapack is intended as a [SlimeCore frontend](../admin_guide/key_concepts.md#frontend-datapacks), its dependencies, their versions, and download/version links should be explicitly provided.
 
-#### Docs/Info
+#### Docs/Wiki Page
 - For datapacks with simple documentation needs, a `docs/` folder may be created for user/developer documentation in markdown format.
 - For datapacks with larger documentation/wiki needs, you may alternatively link to an external page in the `README.md`.
 
