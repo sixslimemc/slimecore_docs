@@ -56,7 +56,7 @@ If you are unsure of which publishing platform to use for your datapack(s), it i
 - The contents of the repository should be the datapack itself (`pack.mcmeta` at the top level in the repository).
 
 #### README.md
-- The repository should have a `README.md` that includes (at minimum) the following:
+- The repository should have a `README.md` that (at minimum) includes the following:
     - The [SlimeCore badge](#the-slimecore-badge).
     - The datapack's display name ([`display.name`](./full_guide.md#display) manifest key).
     - The datapack's ID in the format `<author id>.<pack id>`.
