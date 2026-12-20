@@ -13,7 +13,7 @@ This page contains guidelines--not strict rules--for publishing your datapack.
 
 ## General Guidelines
 
-You should include the following in your datapack's primary information/landing page:
+Regardless of publishing platform/method, you should include the following in your datapack's primary information/landing page:
 - The [SlimeCore badge](#the-slimecore-badge), or some indication that the datapack is SlimeCore-loaded (and the required SlimeCore version).
 - The datapack's display name ([`display.name`](./full_guide.md#display) manifest key).
 - The datapack's "technical identifier", `<author_id>.<pack_id>`.
