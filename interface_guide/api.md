@@ -354,7 +354,7 @@ This function internally calls [`slimecore:eval/build`](#slimecoreevalbuild) on 
 | `result.success` | *(See below)* | Present only if the rebuild succeeded. |
 | `result.error` | *(See below)* | Present only if the rebuild failed. |
 
-**`result.success`:**
+##### `result.success`
 
 Contains information about the successful rebuild.
 
@@ -362,7 +362,7 @@ Contains information about the successful rebuild.
 | :-- | :-- | :-- |
 | `uninstall_paths` | List of String (datapack path) | The paths of the successfully uninstalled datapacks (specified by the `uninstall` input). The user is to remove these from the world's `/datapacks` folder to complete uninstallation.  |
 
-**`result.error`:**
+##### `result.error`
 
 Contains information on why the rebuild failed.
 
@@ -390,11 +390,11 @@ Evaluates a [build](#build-data) from a set of pack manifests.
 | `result.success` | *(matches [build data](#build-data))* (or none) | Present only if the build succeeded; contains the build. |
 | `result.error` | *(See below)* | Present only if the build failed. |
 
-**`result.error`:**
+##### `result.error`
 
-The following keys can be present in `result.error` based on the type of rebuild error that occurred, describing the error.
+`result.error` can have any of the following keys based on the type of rebuild error that occurred, describing the error (`result.error.<key>`).
 
-##### `invalid_packs`
+###### `invalid_packs`
 
 ---
 
