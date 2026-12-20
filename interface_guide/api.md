@@ -26,7 +26,7 @@ hook inputs are described on this page with tables like so:
 | `baz` | String | Example description for baz. | 
 | `qux` | String | Example description for qux. | 
 
-If this input table was for hook `#slimecore:hook/foo/bar` for instance, you would read these inputs with:
+For functions added to hook `#slimecore:hook/foo/bar` for instance, you would read inputs like so:
 
 ```mcfunction
 data get storage slimecore:hook bar.<key>
@@ -316,7 +316,7 @@ Function outputs are described on this page with tables like so:
 | `baz` | String | Example description for baz. | 
 | `qux` | Int | Example description for qux. |
 
-If these input/output tables were for function `slimecore:foo/bar` for instance, you would use the function like so:
+For function `slimecore:foo/bar` for instance, you would would call the function like so:
 
 ```mcfunction
 # set inputs:
