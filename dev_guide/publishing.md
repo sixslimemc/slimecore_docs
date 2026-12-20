@@ -1,6 +1,6 @@
 # Publishing
 
-SlimeCore supports a **fully decentralized** datapack publishing model, meaning that developers are free to use any platform or method to publish, present, and distribute SlimeCore-loaded datapacks--as long as the [`url`](#the-url-manifest-key) manifest key is properly set.
+SlimeCore supports a **fully decentralized** datapack publishing model, meaning that developers are free to use any platform or method to publish, present, and distribute SlimeCore-loaded datapacks--as long the datapacks' [manifest](./full_guide.md#the-manifest) is properly set.
 
 That said, this page contains **guidelines** (not strict rules) that you should consider when publishing your datapack.
 
