@@ -23,8 +23,8 @@ hook inputs are described on this page with tables like so:
 **Input:**
 | Key | Type | Description |
 | :-- | :-- | :-- |
-| `baz` | String | Example description for baz. | 
-| `qux` | String | Example description for qux. | 
+| `baz` | String | Example description for baz. |
+| `qux` | String | Example description for qux. |
 
 For functions added to hook `#slimecore:hook/foo/bar` for instance, you could read inputs like so:
 
@@ -32,7 +32,7 @@ For functions added to hook `#slimecore:hook/foo/bar` for instance, you could re
 data get storage slimecore:hook bar.<key>
 ```
 
---- 
+---
 
 ### Rebuild
 
@@ -43,7 +43,7 @@ data get storage slimecore:hook bar.<key>
 **Input:**
 | Key | Type | Description |
 | :-- | :-- | :-- |
-| `explicit` | *(matches input of [explicit rebuild function](#explicit-rebuild-function))* (or none) | Matches the input given to the [explicit rebuild function](#explicit-rebuild-function). Not present if rebuild was triggered automatically via reload. | 
+| `explicit` | *(matches input of [`slimecore:rebuild`](#slimecorerebuild))* (or none) | Matches the input of explicit rebuild, or not present if rebuild was triggered automatically via reload. |
 
 #### `#slimecore:hook/rebuild/end`
 
@@ -52,7 +52,7 @@ data get storage slimecore:hook bar.<key>
 **Input:**
 | Key | Type | Description |
 | :-- | :-- | :-- |
-| `result` | *(matches `result` key of [explicit rebuild](#explicit-rebuild-function) output)* | The result of the rebuild. | 
+| `result` | *(matches `result` output key of [`slimecore:rebuild`](#slimecorerebuild))* | The result of the rebuild. |
 
 ---
 
@@ -101,7 +101,7 @@ data get storage slimecore:hook bar.<key>
 **Input:**
 | Key | Type | Description |
 | :-- | :-- | :-- |
-| `pack_id` | String (pack ID) | The pack ID of the datapack that the tag belongs to. | 
+| `pack_id` | String (pack ID) | The pack ID of the datapack that the tag belongs to. |
 
 #### `#slimecore:hook/call/<pre|post>/disable`
 
@@ -110,7 +110,7 @@ data get storage slimecore:hook bar.<key>
 **Input:**
 | Key | Type | Description |
 | :-- | :-- | :-- |
-| `pack_id` | String (pack ID) | The pack ID of the datapack that the tag belongs to. | 
+| `pack_id` | String (pack ID) | The pack ID of the datapack that the tag belongs to. |
 
 #### `#slimecore:hook/call/<pre|post>/uninstall`
 
@@ -119,7 +119,7 @@ data get storage slimecore:hook bar.<key>
 **Input:**
 | Key | Type | Description |
 | :-- | :-- | :-- |
-| `pack_id` | String (pack ID) | The pack ID of the datapack that the tag belongs to. | 
+| `pack_id` | String (pack ID) | The pack ID of the datapack that the tag belongs to. |
 
 #### `#slimecore:hook/call/<pre|post>/safe_mode`
 
@@ -128,7 +128,7 @@ data get storage slimecore:hook bar.<key>
 **Input:**
 | Key | Type | Description |
 | :-- | :-- | :-- |
-| `pack_id` | String (pack ID) | The pack ID of the datapack that the tag belongs to. | 
+| `pack_id` | String (pack ID) | The pack ID of the datapack that the tag belongs to. |
 
 #### `#slimecore:hook/call/<pre|post>/entrypoint`
 
@@ -137,8 +137,8 @@ data get storage slimecore:hook bar.<key>
 **Input:**
 | Key | Type | Description |
 | :-- | :-- | :-- |
-| `pack_id` | String (pack ID) | The pack ID of the datapack that the entrypoint belongs to. | 
-| `id` | String (entrypoint ID) | The ID of the entrypoint. | 
+| `pack_id` | String (pack ID) | The pack ID of the datapack that the entrypoint belongs to. |
+| `id` | String (entrypoint ID) | The ID of the entrypoint. |
 
 #### `#slimecore:hook/call/<pre|post>/preload_entrypoint`
 
@@ -147,8 +147,8 @@ data get storage slimecore:hook bar.<key>
 **Input:**
 | Key | Type | Description |
 | :-- | :-- | :-- |
-| `pack_id` | String (pack ID) | The pack ID of the datapack that the preload entrypoint belongs to. | 
-| `id` | String (preload entrypoint ID) | The ID of the preload entrypoint. | 
+| `pack_id` | String (pack ID) | The pack ID of the datapack that the preload entrypoint belongs to. |
+| `id` | String (preload entrypoint ID) | The ID of the preload entrypoint. |
 
 ---
 
@@ -186,7 +186,7 @@ The following sections describe the NBT storage location `slimecore:data`. Slime
 
 ### Build Data
 
-Data containing the world's current build (enabled SlimeCore-loaded datapacks)--directly represents how a [load](#loading) will execute. 
+Data containing the world's current build (enabled SlimeCore-loaded datapacks)--directly represents how a [load](#loading) will execute.
 
 This data is only dependent on enabled SlimeCore-loaded datapacks; worlds with identical enabled datapacks (by manifest) will have identical build data.
 
@@ -201,8 +201,8 @@ data get storage slimecore:data build.<key>
 **Keys:**
 | Key | Type | Description |
 | :-- | :-- | :-- |
-| `packs` | List of `PackManifest` | Manifests of the datapacks in the build, matching the datapack loading order. | 
-| `order.load` | List of `{index: int, pack_ref: PackId}` | Represents the datapack loading order. Each element represents a datapack, where `pack_ref` is it's pack ID (`#<pack_ref>:load`). `index` is an auxilary key that matches the element's list index. | 
+| `packs` | List of `PackManifest` | Manifests of the datapacks in the build, matching the datapack loading order. |
+| `order.load` | List of `{index: int, pack_ref: PackId}` | Represents the datapack loading order. Each element represents a datapack, where `pack_ref` is it's pack ID (`#<pack_ref>:load`). `index` is an auxilary key that matches the element's list index. |
 | `order.entrypoints` | List of `{index: int, pack_ref: PackId, id: EntrypointId}` | Represents the entrypoint calling order. Each element represents an entrypoint, where `pack_ref` is the pack ID of it's source and `id` is it's ID (`#<pack_ref>:entrypoint/<id>`). `index` is an auxilary key that matches the element's list index. |
 | `order.preload_entrypoints` | List of `{index: int, pack_ref: PackId, id: PreloadEntrypointId}` | Represents the preload entrypoint calling order. Each element represents a preload entrypoint, where `pack_ref` is the pack ID of it's source and `id` is it's ID (`#<pack_ref>:preload_entrypoint/<id>`). `index` is an auxilary key that matches the element's list index. |
 | `aux.pack_map` | `{<PackId...>: PackManifest}` | (Auxilary) struct where path `<pack id>` is the respective manifest for that pack ID. |
@@ -228,7 +228,7 @@ data get storage slimecore:data world.<key>
 
 | Key | Type | Description |
 | :-- | :-- | :-- |
-| `installed` | List of `{pack: PackManifest, path: string, disabled: boolean}` | All tracked/installed SlimeCore-loaded datapacks, each element representing a datapack, where `pack` is its manifest, `path` is it's path, and `disabled` indicating if it is disabled. A datapack is only tracked once it has been part of a successful build. | 
+| `installed` | List of `{pack: PackManifest, path: string, disabled: boolean}` | All tracked/installed SlimeCore-loaded datapacks, each element representing a datapack, where `pack` is its manifest, `path` is it's path, and `disabled` indicating if it is disabled. A datapack is only tracked once it has been part of a successful build. |
 | `safe_mode` | *(matches [Safe Mode Data](#safe-mode-data))* (or none) | Contains information about the current safe mode state--only present when safe mode is enabled.
 | `raw_manifests` | List of `PackManifest` | All datapack manifests collected (by function tag `#slimecore:manifest`) on reload, unverified and unprocessed. |
 | `installed_map` | `{<PackId...>: {pack: PackManifest, path: string, disabled: boolean}}` | (Auxilary) struct where path `<pack id>` is the respective element in `installed` for that pack ID. |
@@ -313,7 +313,7 @@ Function outputs are described on this page with tables like so:
 
 | Key | Type | Description |
 | :-- | :-- | :-- |
-| `baz` | String | Example description for baz. | 
+| `baz` | String | Example description for baz. |
 | `qux` | Int | Example description for qux. |
 
 For using function `slimecore:foo/bar` for instance, the calling process would be like so:
@@ -327,27 +327,76 @@ function slimecore:foo/bar
 data get storage slimecore:out bar.<key>
 ```
 
-## Explicit Rebuild Function
+### Endpoints
 
-The `slimecore:rebuild` function initiates an explicit rebuild.
+Functions that interface directly with and/or trigger actions within SlimeCore when called.
 
-### Input
+---
 
-Input is provided via NBT storage location `slimecore:in` `rebuild` as a struct with the following keys:
+#### `slimecore:rebuild`
 
+Initiates an [explicit rebuild](../admin_guide/key_concepts.md#managing-datapacks-explicit-rebuilding).
+
+This function internally calls [`slimecore:eval/build`](#slimecoreevalbuild) on the proposed input build; if this "pure" evaluation fails, the error will be stored in the `result.error.build_error` output key. "Impure" errors (evaluation succeeds but there is some other--likely datapack-path related--error) will be stored in other `result.error` output keys.
+
+*Should not be called more than once in a single tick.*
+
+**Input:**
 | Key | Type | Description | Default Value |
 | :-- | :-- | :-- | :-- |
 | `disable` | List of `{pack_ref: PackId}` | Datapacks to disable. Each element represents a datapack, where `pack_ref` is its pack ID. | `[]` |
 | `uninstall` | List of `{pack_ref: PackId}` | Datapacks to uninstall. Each element represents a datapack, where `pack_ref` is its pack ID. | `[]` |
 | `wipe_memory` | Boolean | If true, SlimeCore's memory state will be wiped before attempting to rebuild (wipe rebuild). | `false` |
 
-### Output
+**Output:**
+| Key | Type | Description |
+| :-- | :-- | :-- |
+| `result.success` | *(See below)* | Present only if the rebuild succeeded. |
+| `result.error` | *(See below)* | Present only if the rebuild failed. |
 
+**`result.success`:**
 
+Contains information about the successful rebuild.
 
-## Eval Functions
+| Key | Type | Description |
+| :-- | :-- | :-- |
+| `uninstall_paths` | List of String (datapack path) | The paths of the successfully uninstalled datapacks (specified by the `uninstall` input). The user is to remove these from the world's `/datapacks` folder to complete uninstallation.  |
 
-### Eval Build
+**`result.error`:**
+
+Contains information on why the rebuild failed.
+
+| Key | Type | Description |
+| :-- | :-- | :-- |
+| `build_error` | *(matches `error` output key of [`slimecore:eval/build`](#slimecoreevalbuild))* (or none) | Only present if a (pure) build evaluation error occurred; contains the build error. |
+| `safe_mode_activated` | *(matches `reason` key of [safe mode data](#safe-mode-data))* | Only present if safe mode was activated from this rebuild; contains the safe mode reason. |
+| `disabled_datapacks_missing_path` | List of `{pack: PackManifest, path_override: DatapackPath}` | Only present if [disabled datapack(s) have missing paths](../admin_guide/troubleshooting.md#missing-path-for-disabled-datapacks). For each element, `pack` contains the manifest of the pack, `path_override` contains the [path override](../admin_guide/key_concepts.md#path-overriding) for the pack (or nothing if no path override exists). |
+
+---
+
+### Eval Functions
+
+Functions that do pure input-to-output evaluation (does not trigger SlimeCore events or change SlimeCore data), intended as utilities.
+
+---
+
+#### `slimecore:eval/build`
+
+Evaluates a [build](#build-data) from a set of pack manifests.
+
+**Output:**
+| Key | Type | Description |
+| :-- | :-- | :-- |
+| `result.success` | *(matches [build data](#build-data))* (or none) | Present only if the build succeeded; contains the build. |
+| `result.error` | *(See below)* | Present only if the build failed. |
+
+**`result.error`:**
+
+The following keys can be present in `result.error` based on the type of rebuild error that occurred, describing the error.
+
+##### `invalid_packs`
+
+---
 
 ### Eval Pack
 

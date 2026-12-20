@@ -4,3 +4,5 @@
 - Move repo to slimecore wiki page
     - make docs version tracking scheme
 - finish interface guide
+- make a FAQ for each guide
+- make a "general process reference" page in interface guide (e.g. build evaluation steps, what happens when, etc.)
