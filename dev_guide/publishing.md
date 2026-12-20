@@ -32,9 +32,11 @@ Some publishing platforms (e.g. GitHub) provide easily predeterminable download 
 
 [![Loaded With SlimeCore](https://img.shields.io/badge/Loaded%20With%20SlimeCore-0.3-51834c?style=flat&labelColor=639d5a)](https://github.com/sixslimemc/slimecore)
 
-This is the standard [shields.io](https://shields.io) badge that can be used to indicate a SlimeCore-loaded datapack. The version of the SlimeCore badge used should match the version specified by your datapack's `loader_version` manifest key. A raw file containing just the badge can be found [here](../BADGE.md).
+Shown above is the standard [shields.io](https://shields.io) badge that can be used to indicate a SlimeCore-loaded datapack. The version of the SlimeCore badge you use should match the version specified by your datapack's `loader_version` manifest key.
 
-> The specific version of the badge linked above corresponds to the SlimeCore version that these docs pertain to. See [releases](https://github.com/sixslimemc/slimecore_docs/releases) for all versions.*
+A raw file containing just the badge can be found [here](../BADGE.md).
+
+> The specific version of the badge linked above corresponds to the SlimeCore version that these docs pertain to. See [releases](https://github.com/sixslimemc/slimecore_docs/releases) for all versions.
 
 ## Platform-Specific Guidelines
 
