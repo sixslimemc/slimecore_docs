@@ -9,9 +9,9 @@ Information and guidelines related to publishing SlimeCore-loaded datapacks.
 
 ## General Guidelines
 
-SlimeCore supports a fully **decentralized** datapack publishing model, meaning you are free to use any platform or method to publish, present, and distribute your datapacks, as long as you can properly set the [`url`](#the-url-manifest-key) manifest key.
+SlimeCore supports a fully **decentralized** datapack publishing model, meaning you are free to use any platform or method to publish, present, and distribute your datapacks--as long as you can properly set the [`url`](#the-url-manifest-key) manifest key.
 
-With that said, it is strongly recommended to include the following in your datapack's primary information/landing page:
+That said, it is strongly recommended to include the following in your datapack's primary information/landing page:
 - The [SlimeCore badge](#the-slimecore-badge), or some indication that your datapack is SlimeCore-loaded (and the required SlimeCore version).
 - The datapack's display name ([`display.name`](./full_guide.md#display) manifest key).
 - The datapack's "identifier", in the format `<author_id>.<pack_id>`.
@@ -20,7 +20,7 @@ With that said, it is strongly recommended to include the following in your data
 
 See [Publishing Platforms](#publishing-platforms) for platform-specific guidelines.
 
-### The `url` Manifest Key
+### Setting `url`
 
 *For a general description of the `url` manifest key, see [this section](./full_guide.md#url).*
 
