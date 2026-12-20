@@ -84,11 +84,8 @@ If you are unsure of which publishing platform to use, it is recommended to use 
 - [`display.links.info`](./full_guide.md#display):
     - If using a GitHub wiki page as specified [above](#wiki-page): `https://github.com/<profile>/<repo>/wiki`.
     - If not: `https://github.com/<profile>/<repo>` (repository main page) or your external information page.
-- [`display.links.author`](./full_guide.md#display): `https://github.com/<profile>` (GitHub profile page)
-- [`display.links.versions`](./full_guide.md#display): `https://github.com/<profile>/<repo>/releases` (Repository releases page)
-
-#### Alternative `url` Values
-- If for whatever reason you do not use the release format specified [above](#releases), the general format of GitHub release direct download URLs are 
+- [`display.links.author`](./full_guide.md#display): `https://github.com/<profile>` (your GitHub profile page)
+- [`display.links.versions`](./full_guide.md#display): `https://github.com/<profile>/<repo>/releases` (repository releases page)
 
 ## Publishing With Modrinth
 
