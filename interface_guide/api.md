@@ -296,7 +296,7 @@ data get storage slimecore:data slimecore
 
 The following sections describe functions matching format `slimecore:.../<base name>`, excluding those that match `slimecore:_/...` (private/internal functions) or `slimecore:-/...` (user functions). Datapacks may freely call these functions.
 
-### Function Input
+### Function Input/Output
 
 Some functions take input via NBT storage location `slimecore:in` `<base name>` as a struct with specified keys, to be set before the function is called. All input keys without a default value **MUST** be set before calling the corresponding function.
 
@@ -307,32 +307,26 @@ Function inputs are described on this page with tables like so:
 | `baz` | String | Example description for baz. | *(required)* |
 | `qux` | Int | Example description for qux. | `1` |
 
-If this input table was for function `slimecore:foo/bar` for instance, you would set these inputs like:
-
-```mcfunction
-# set inputs:
-data modify storage slimecore:in bar.<key> set <...>
-# call function:
-function slimecore:foo/bar
-```
-### Function Output
-
 Some functions provide output via NBT storage location `slimecore:out` `<base name>` as a struct with specified keys, to be read after the function is called.
 
 Function outputs are described on this page with tables like so:
 
 | Key | Type | Description |
-| :-- | :-- | :-- | :-- |
+| :-- | :-- | :-- |
 | `baz` | String | Example description for baz. | 
 | `qux` | Int | Example description for qux. |
 
-If this output table was for function `slimecore:foo/bar` for instance, you would set these output like:
+If these input/output tables were for function `slimecore:foo/bar` for instance, you would use the function like so:
 
 ```mcfunction
+# set inputs:
+data modify storage slimecore:in bar.<key> set <...>
+# ...
 # call function:
 function slimecore:foo/bar
 # read outputs:
 data get storage slimecore:out bar.<key>
+# ...
 ```
 
 ## Explicit Rebuild Function
