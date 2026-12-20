@@ -296,7 +296,7 @@ data get storage slimecore:data slimecore
 
 The following sections describe functions matching format `slimecore:.../<base name>`, excluding those that match `slimecore:_/...` (private/internal functions) or `slimecore:-/...` (user functions). Datapacks may freely call these functions.
 
-### Function Input/Output
+### Function Input & Output
 
 Some functions take input via NBT storage location `slimecore:in` `<base name>` as a struct with specified keys, to be set before the function is called. All input keys without a default value **MUST** be set before calling the corresponding function.
 
