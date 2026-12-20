@@ -12,17 +12,21 @@
 
 ## Hooks
 
-The following sections describe function tags matching format `#slimecore:hook/.../<name>` referred to as **hooks** that are called automatically during key events. Datapacks may freely add their own functions to hook tags, but **MUST NOT** call the hook tags themselves. Some hooks have input data that includes further details about events; such input data will always be a struct at NBT storage `slimecore:hook` `<name>`. Hook inputs are set by SlimeCore just before the hook is called and **MUST NOT** be modified.
+The following sections describe function tags matching format `#slimecore:hook/.../<base name>` referred to as **hooks** that are called automatically during key events. Datapacks may freely add their own functions to hook tags, but **MUST NOT** call the hook tags themselves.
 
-Here is an example of how these inputs will be described:
+### Hook Input
+
+Some hooks have input data that includes further details about events; such input data will always be a struct at NBT storage `slimecore:hook` `<base name>`. Hook inputs are set by SlimeCore just before the hook is called and **MUST NOT** be modified.
+
+These inputs will be described in tables like so:
 
 **Input:**
 | Key | Type | Description |
 | :-- | :-- | :-- |
-| `baz` | String | Example key. | 
-| `qux` | String | Example key. | 
+| `baz` | String | Example key description for baz. | 
+| `qux` | String | Example key description for qux. | 
 
-If this input is for hook `#slimecore:hook/foo/bar`, then you would retrieve these inputs like so:
+If this input table was for hook `#slimecore:hook/foo/bar` for instance, then the following commands would read these inputs:
 
 ```mcfunction
 data get storage slimecore:hook bar.baz
