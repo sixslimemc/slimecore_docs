@@ -41,7 +41,7 @@ Below are guidelines for the following common publishing platforms:
 - GitHub
 - Modrinth
 
-If you are unsure of which publishing platform to use, it is recommended to use one of these.
+If you are unsure of which publishing platform to use, GitHub is the most straightforward, given you are already familiar with using it. *If you are not familiar git/GitHub, Modrinth is recommended.*
 
 > To re-iterate, these are **guidelines** intended to help you get started, not strict rules. You should present and publish your datapack as you see fit.
 
