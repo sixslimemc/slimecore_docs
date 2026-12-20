@@ -6,7 +6,7 @@ This page contains guidelines--not strict rules--for publishing your datapack.
 
 - [General Guidelines](#general-guidelines)
     - [Setting `url`](#setting-url)
-    - [The SlimeCore Badge](#the-slimecore-badge)
+    - [SlimeCore Badge](#slimecore-badge)
 - [Platform-Specific Guidelines](#platform-specific-guidelines)
     - [GitHub](#github)
     - [Modrinth](#modrinth)
@@ -14,7 +14,7 @@ This page contains guidelines--not strict rules--for publishing your datapack.
 ## General Guidelines
 
 Regardless of publishing method, you should include the following in your datapack's primary information/landing page:
-- The [SlimeCore badge](#the-slimecore-badge), or some indication that the datapack is SlimeCore-loaded (and the required SlimeCore version).
+- The [SlimeCore badge](#slimecore-badge), or some indication that the datapack is SlimeCore-loaded (and the required SlimeCore version).
 - The datapack's display name ([`display.name`](./full_guide.md#display) manifest key).
 - The datapack's "technical identifier", `<author_id>.<pack_id>`.
 - If the datapack is intended as a [SlimeCore frontend](../admin_guide/key_concepts.md#frontend-datapacks):
@@ -28,7 +28,7 @@ Some publishing platforms (e.g. GitHub) provide easily predeterminable download 
 - Use a service other than your primary platform to provide a predeterminable download/mirror URL (e.g. publish primarily on Modrinth, but use GitHub releases to provide download URLs).
 - Set `url` to a redirect URL that you control, then point the redirect to your datapack's actual direct download URL after releasing it. The redirect URL should only redirect *once*, and be active for at least as long as you intend the corresponding version of your datapack to be relevant.
 
-### The SlimeCore Badge
+### SlimeCore Badge
 
 The SlimeCore badge is a simple markdown badge that is used to indicate that your datapack is SlimeCore-loaded, as well as the SlimeCore version required to load it. The version of the SlimeCore badge used should match the version specified by your datapack's `loader_version` manifest key. 
 
@@ -54,7 +54,7 @@ If you are unsure of which publishing platform to use, choosing one of these is 
 
 #### README.md
 - The repository should have a `README.md` that includes (but is not limited to) the following:
-    - The [SlimeCore badge](#the-slimecore-badge).
+    - The [SlimeCore badge](#slimecore-badge).
     - The datapack's display name ([`display.name`](./full_guide.md#display) manifest key).
     - The datapack's ID in the format `<author id>.<pack id>`.
     - A link to the datapack's info page ([`display.links.info`](./full_guide.md#display) manifest key) if applicable.
