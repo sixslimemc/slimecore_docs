@@ -319,7 +319,7 @@ Function outputs are described on this page with tables like so:
 For function `slimecore:foo/bar` for instance, you could call it like so:
 
 ```mcfunction
-# input(s)
+# set input(s)
 data modify storage slimecore:in bar.<key> set value <value>
 # call function
 function slimecore:foo/bar
