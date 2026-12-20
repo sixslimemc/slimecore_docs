@@ -13,7 +13,7 @@ This page contains guidelines--not strict rules--for publishing your datapack.
 
 ## General Guidelines
 
-Regardless of publishing platform/method, you should include the following in your datapack's primary information/landing page:
+Regardless of publishing method, you should include the following in your datapack's primary information/landing page:
 - The [SlimeCore badge](#the-slimecore-badge), or some indication that the datapack is SlimeCore-loaded (and the required SlimeCore version).
 - The datapack's display name ([`display.name`](./full_guide.md#display) manifest key).
 - The datapack's "technical identifier", `<author_id>.<pack_id>`.
@@ -24,8 +24,8 @@ Regardless of publishing platform/method, you should include the following in yo
 
 ### Setting `url`
 
-Some publishing platforms (e.g. GitHub) provide deterministic and easily retrievable download URLs, which makes setting [`url`]((./full_guide.md#url)) straightforward. However, some platforms do not (i.e. download URL only available *after* release), making directly setting `url` infeasable; if this is the case for your desired primary platform, consider the following options:
-- Use a service other than your primary platform to provide a controlled download/mirror URL (e.g. publish primarily on Modrinth, but use GitHub releases to provide download URLs).
+Some publishing platforms (e.g. GitHub) provide easily predeterminable download URLs, which makes setting [`url`]((./full_guide.md#url)) straightforward. However, some platforms do not (download URLs only available *after* release), making directly setting `url` infeasable; if this is the case for your desired primary platform, consider the following options:
+- Use a service other than your primary platform to provide a predeterminable download/mirror URL (e.g. publish primarily on Modrinth, but use GitHub releases to provide download URLs).
 - Set `url` to a redirect URL that you control, then point the redirect to your datapack's actual direct download URL after releasing it. The redirect URL should only redirect *once*, and be active for at least as long as you intend the corresponding version of your datapack to be relevant.
 
 ### The SlimeCore Badge
