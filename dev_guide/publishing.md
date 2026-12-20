@@ -18,7 +18,7 @@ You should include the following in your datapack's primary information/landing 
 - The datapack's display name ([`display.name`](./full_guide.md#display) manifest key).
 - The datapack's "technical identifier", `<author_id>.<pack_id>`.
 - If the datapack is intended as a [SlimeCore frontend](../admin_guide/key_concepts.md#frontend-datapacks):
-    - The datapack's dependencies, their version requirements, and their download (or versions/releases) links should be explicitly provided.
+    - The datapack's dependencies, their version requirements, and their download links should be explicitly provided.
 
 See [this section](#platform-specific-guidelines) for platform-specific guidelines.
 
