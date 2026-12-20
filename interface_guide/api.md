@@ -18,7 +18,7 @@ The following sections describe function tags matching format `#slimecore:hook/.
 
 Some hooks have input data that includes further details about events; such input data will always be a struct at NBT storage `slimecore:hook` `<base name>`. Hook inputs are set by SlimeCore just before the hook is called and **MUST NOT** be modified.
 
-hook inputs are described by this page with tables like so:
+hook inputs are described on this page with tables like so:
 
 **Input:**
 | Key | Type | Description |
@@ -192,6 +192,10 @@ Data containing the world's current build (enabled SlimeCore-loaded datapacks)--
 This data is only dependent on enabled SlimeCore-loaded datapacks; worlds with identical enabled datapacks (by manifest) will have identical build data.
 
 **Path:** `build`
+
+```mcfunction
+data get storage slimecore:data build.<key>
+```
 
 **Update Time:** on successful rebuild.
 
