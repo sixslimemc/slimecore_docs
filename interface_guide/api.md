@@ -26,11 +26,10 @@ hook inputs are described on this page with tables like so:
 | `baz` | String | Example key description for baz. | 
 | `qux` | String | Example key description for qux. | 
 
-If this input table was for hook `#slimecore:hook/foo/bar` for instance, then the following commands would read these inputs:
+If this input table was for hook `#slimecore:hook/foo/bar` for instance, you would read these inputs with:
 
 ```mcfunction
-data get storage slimecore:hook bar.baz
-data get storage slimecore:hook bar.qux
+data get storage slimecore:hook bar.<key>
 ```
 
 --- 
