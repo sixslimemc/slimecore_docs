@@ -43,7 +43,7 @@ Below are guidelines for the following common publishing platforms:
 
 If you are unsure of which publishing platform to use, choosing one of these is recommended; GitHub generally has the most straightforward process.
 
-> To re-iterate, these are **guidelines** intended to help you get started, not strict rules. You should present and publish your datapack as you see fit.
+> To reiterate, these are **guidelines** intended to help you get started, not strict rules. You should present and publish your datapack as you see fit.
 
 ### GitHub
 
@@ -73,8 +73,7 @@ If you are unsure of which publishing platform to use, choosing one of these is 
 - Each public version of the datapack should have its own GitHub tagged release.
 - Both the tag and release names should be in the format `v<major version>.<minor version>.<patch version>`.
 - The "binary" attached to the release should be the zipped datapack with the name matching `<author id>.<pack id>.<major version>.<minor version>.<patch version>.zip`
-    - This zip file should function as a datapack itself if put directly in a world's `datapacks/` folder; it should not have to be extracted.
-    - The zip file should include things like the `README.md` and `LICENSE` if applicable.
+    - This zip file should function as the datapack itself when put directly in a world's `datapacks/` folder; the downloading user should not have to extract anything.
 - The supported [pack format](https://minecraft.wiki/w/Pack_format) range should be indicated in release descriptions.
 
 #### Manifest Data
@@ -83,10 +82,10 @@ If you are unsure of which publishing platform to use, choosing one of these is 
     - If not, the general direct download URL format for GitHub releases is: `https://github.com/<username/org>/<repo>/releases/download/<tag>/<file>`
 - [`display.links.info`](./full_guide.md#display):
     - If using a GitHub wiki page as specified [above](#wiki-page): `https://github.com/<profile>/<repo>/wiki`.
-    - If not: `https://github.com/<profile>/<repo>` (repository main page) or your external information page.
+    - If not: `https://github.com/<profile>/<repo>` (repository main page), or your external information page.
 - [`display.links.author`](./full_guide.md#display): `https://github.com/<profile>` (your GitHub profile page)
 - [`display.links.versions`](./full_guide.md#display): `https://github.com/<profile>/<repo>/releases` (repository releases page)
 
-## Publishing With Modrinth
+### Modrinth
 
-> TODO: yea getting the manifest `url` using modrinth is crazy. Should def create a helper program.
+> TODO
