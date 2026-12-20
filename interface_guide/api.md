@@ -294,7 +294,7 @@ data get storage slimecore:data slimecore
 
 ## Functions
 
-The following sections describe functions provided by SlimeCore matching `slimecore:.../<base name>`, but not `slimecore:_/...` or `slimecore:-/...`. Datapacks may freely call these functions.
+The following sections describe functions provided matching format `slimecore:.../<base name>`, but not `slimecore:_/...` (private functions) or `slimecore:-/...` (user functions). Datapacks may freely call these functions.
 
 ### Function Input
 
