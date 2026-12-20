@@ -1,8 +1,8 @@
 # Publishing Guidelines
 
-SlimeCore supports a decentralized datapack publishing model; developers are free to use any platform or method to publish, present, and distribute SlimeCore-loaded datapacks--as long the datapacks' [manifest](./full_guide.md#the-manifest) is properly set.
+SlimeCore supports a decentralized datapack publishing model, meaning developers are free to use any platform or method to publish, present, and distribute SlimeCore-loaded datapacks--as long the datapacks' [manifest](./full_guide.md#the-manifest) is properly set.
 
-This page contains guidelines (not strict rules) to consider when publishing your datapack.
+This page contains guidelines--not strict rules--to consider when publishing your datapack.
 
 - [General Guidelines](#general-guidelines)
     - [Setting `url`](#setting-url)
@@ -26,7 +26,7 @@ You should include the following in your datapack's primary information/landing 
 
 *For a general description of the `url` manifest key, see [this section](./full_guide.md#url).*
 
-Some publishing platforms (e.g. GitHub) give you control over direct download URLs, which makes setting `url` straightforward. However, some platforms only provide direct download URLs *after* release (making directly setting `url` infeasable)--if this is the case for your desired primary platform, consider the following options:
+Some publishing platforms (e.g. GitHub) give you control over direct download URLs, which makes setting `url` straightforward. However, some platforms only provide direct download URLs *after* release, making directly setting `url` infeasable; if this is the case for your desired primary platform, consider the following options:
 - Use a service other than your primary platform to provide a controlled download/mirror URL (e.g. publish primarily on Modrinth, but use GitHub releases to provide download URLs).
 - Set `url` to a redirect URL that you control, then point the redirect to your datapack's actual direct download URL after releasing it. The redirect URL should only redirect *once*, and be active for at least as long as you intend the corresponding version of your datapack to be relevant.
 
