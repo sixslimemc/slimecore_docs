@@ -2,10 +2,12 @@
 
 Information and guidelines related to publishing SlimeCore-loaded datapacks.
 
-- [The `url` Manifest Key](#the-url-manifest-key)
-- [The SlimeCore Badge](#the-slimecore-badge)
 - [General Guidelines](#general-guidelines)
-- [Publishing Platforms](#publishing-platforms)
+    - [Setting `url`](#setting-url)
+    - [The SlimeCore Badge](#the-slimecore-badge)
+- [Platform-Specific Guidelines](#platform-specific-guidelines)
+    - [GitHub](#github)
+    - [Modrinth](#modrinth)
 
 ## General Guidelines
 
