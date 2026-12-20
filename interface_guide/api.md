@@ -327,6 +327,8 @@ function slimecore:foo/bar
 data get storage slimecore:out bar.<key>
 ```
 
+Note that calling a function will clear its input (i.e. you must explicitly set function input every time you call a function).
+
 ## Explicit Rebuild Function
 
 The `slimecore:rebuild` function initiates an explicit rebuild.
