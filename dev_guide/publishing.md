@@ -20,7 +20,7 @@ Regardless of publishing method, you should include the following in your datapa
 - If the datapack is intended as a [SlimeCore frontend](../admin_guide/key_concepts.md#frontend-datapacks):
     - The datapack's dependencies, their version requirements, and their download links. *(If the user is installing your datapack as a frontend, they likely do not have an existing frontend installed to provide such information on failed rebuild.)*
 
-*See [this section](#platform-specific-guidelines) for platform-specific guidelines.*
+> See [this section](#platform-specific-guidelines) for platform-specific guidelines.
 
 ### Setting `url`
 
