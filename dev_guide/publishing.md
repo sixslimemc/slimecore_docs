@@ -7,17 +7,11 @@ Information and guidelines related to publishing SlimeCore-loaded datapacks.
 - [General Guidelines](#general-guidelines)
 - [Publishing Platforms](#publishing-platforms)
 
-## Publishing Model
-
-SlimeCore supports a fully **decentralized** datapack publishing model. The only strict publishing requirement is the proper setting of the [`url`](#the-url-manifest-key) manifest key in your datapack.
-
-Some publishing platforms (e.g. GitHub) give you control over direct download URLs, which makes setting `url` straightforward. However, some platforms only provide direct download URLs *after* release (making directly setting `url` infeasable)--if this is the case for your desired primary platform, consider the following options:
-- Use a service other than your primary platform to provide a controlled download/mirror URL (e.g. publish primarily on Modrinth, but use GitHub releases to provide download URLs).
-- Set `url` to a redirect URL that you control, then point the redirect to your datapack's actual direct download URL after releasing it. The redirect URL should only redirect *once*, and be active for at least as long as you intend the corresponding version of your datapack to be relevant.
-
 ## General Guidelines
 
-While you are free to use any method to publish and present your datapack, it is strongly recommended to include the following in your datapack's primary information/landing page:
+SlimeCore supports a fully **decentralized** datapack publishing model, meaning you are free to use any platform or method to publish, present, and distribute your datapacks, as long as you can properly set the [`url`](#the-url-manifest-key) manifest key.
+
+With that said, it is strongly recommended to include the following in your datapack's primary information/landing page:
 - The [SlimeCore badge](#the-slimecore-badge), or some indication that your datapack is SlimeCore-loaded (and the required SlimeCore version).
 - The datapack's display name ([`display.name`](./full_guide.md#display) manifest key).
 - The datapack's "identifier", in the format `<author_id>.<pack_id>`.
@@ -25,6 +19,14 @@ While you are free to use any method to publish and present your datapack, it is
     - The datapack's dependencies, their version requirements, and their download (or versions/releases) links should be explicitly provided.
 
 See [Publishing Platforms](#publishing-platforms) for platform-specific guidelines.
+
+### The `url` Manifest Key
+
+*For a general description of the `url` manifest key, see [this section](./full_guide.md#url).*
+
+Some publishing platforms (e.g. GitHub) give you control over direct download URLs, which makes setting `url` straightforward. However, some platforms only provide direct download URLs *after* release (making directly setting `url` infeasable)--if this is the case for your desired primary platform, consider the following options:
+- Use a service other than your primary platform to provide a controlled download/mirror URL (e.g. publish primarily on Modrinth, but use GitHub releases to provide download URLs).
+- Set `url` to a redirect URL that you control, then point the redirect to your datapack's actual direct download URL after releasing it. The redirect URL should only redirect *once*, and be active for at least as long as you intend the corresponding version of your datapack to be relevant.
 
 ## The SlimeCore Badge
 
