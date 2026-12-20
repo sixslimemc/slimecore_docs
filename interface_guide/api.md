@@ -232,7 +232,9 @@ data get storage slimecore:data world.<key>
 | `safe_mode` | *(matches [Safe Mode Data](#safe-mode-data))* (or none) | Contains information about the current safe mode state--only present when safe mode is enabled.
 | `raw_manifests` | List of `PackManifest` | All datapack manifests collected (by function tag `#slimecore:manifest`) on reload, unverified and unprocessed. |
 | `installed_map` | `{<PackId...>: {pack: PackManifest, path: string, disabled: boolean}}` | (Auxilary) struct where path `<pack id>` is the respective element in `installed` for that pack ID. |
- 
+
+---
+
 ### Safe Mode Data
 
 This data is only present when safe mode is enabled.
@@ -274,6 +276,8 @@ The value of this key is a **list**, where each element represents a datapack th
 | `pack` | `PackManifest` | The manifest of the datapack. |
 | `path_override` | String (or none) | The path override for the datapack as specified in NBT storage location `slimecore:config` `path_overrides`. Only present if a path override is specified. |
 
+---
+
 ### SlimeCore Manifest
 
 The (pseudo-)manifest of SlimeCore itself.
@@ -285,6 +289,17 @@ This manifest is informational and does not actually function within builds.
 ```mcfunction
 data get storage slimecore:data slimecore
 ```
+
+---
+
+## Functions
+
+The following sections describe public developer functions provided by SlimeCore (functions not in the `_` or `-` directories). Datapacks may call these functions, given the proper inputs are specified.
+
+### Function Input
+
+Each function takes input via NBT storage location `slimecore:in` `<base name>` (given the function format `slimecore:.../<base name>`) as a struct with specified keys, set before the function itself is called. All input keys without a default value **MUST** be set before calling the corresponding function
+hook inputs are described on this page with tables like so:
 
 ## Explicit Rebuild Function
 
