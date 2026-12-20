@@ -18,15 +18,13 @@ Regardless of publishing platform/method, you should include the following in yo
 - The datapack's display name ([`display.name`](./full_guide.md#display) manifest key).
 - The datapack's "technical identifier", `<author_id>.<pack_id>`.
 - If the datapack is intended as a [SlimeCore frontend](../admin_guide/key_concepts.md#frontend-datapacks):
-    - The datapack's dependencies, their version requirements, and their download links. *(If the user is installing your datapack as a frontend, it is likely that they do not have an existing frontend installed to provide such information on failed rebuild.)*
+    - The datapack's dependencies, their version requirements, and their download links. *(If the user is installing your datapack as a frontend, they likely do not have an existing frontend installed to provide such information on failed rebuild.)*
 
 *See [this section](#platform-specific-guidelines) for platform-specific guidelines.*
 
 ### Setting `url`
 
-*For a general description of the `url` manifest key, see [this section](./full_guide.md#url).*
-
-Some publishing platforms (e.g. GitHub) give you control over direct download URLs, which makes setting `url` straightforward. However, some platforms only provide direct download URLs *after* release, making directly setting `url` infeasable; if this is the case for your desired primary platform, consider the following options:
+Some publishing platforms (e.g. GitHub) give you control over your datapack's download URLs, which makes setting [`url`]((./full_guide.md#url)) straightforward. However, some platforms only provide download URLs *after* release, making directly setting `url` infeasable; if this is the case for your desired primary platform, consider the following options:
 - Use a service other than your primary platform to provide a controlled download/mirror URL (e.g. publish primarily on Modrinth, but use GitHub releases to provide download URLs).
 - Set `url` to a redirect URL that you control, then point the redirect to your datapack's actual direct download URL after releasing it. The redirect URL should only redirect *once*, and be active for at least as long as you intend the corresponding version of your datapack to be relevant.
 
