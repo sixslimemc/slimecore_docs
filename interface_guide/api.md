@@ -392,13 +392,36 @@ Evaluates a [build](#build-data) from a set of pack manifests.
 
 ##### `result.error`
 
-`result.error` can have any of the following keys based on the type of rebuild error that occurred, describing the error (`result.error.<key>`).
+`result.error` can have any of the following keys based on the type of rebuild error that occurred, containing information about the error (`result.error.<key>`).
 
 ###### `invalid_packs`
 
+If present, one or more input pack manifests were invalid.
+
+**Type:** List of structs; each element represents an invalid pack and has the keys:
+| Key | Type | Description |
+| :-- | :-- | :-- |
+| `pack` | (Invalid pack manifest) | The invalid pack manifest. |
+| `error` | *(matches `result.error` output key of [`slimecore:eval/pack`](#slimecoreevalpack))* | The manifest evaluation error. |
+
+##### `packs_with_invalid_references`
+
+If present, one or more pack manifests referenced artifacts (entrypoints, preload entrypoints, contracts) that do not exist.
+
+**Type:** List of structs; each element represents a pack manifest with invalid references and has the keys:
+| Key | Type | Description |
+| :-- | :-- | :-- |
+| `pack` | (Pack manifest) | The pack manifest with invalid references. |
+| `invalid_references` | List of `{type: int, key: String}` | Each element represents an invalid reference; where `type` indicates the type of artifact referenced (see below), and `key` is the struct-key location of the invalid reference within `pack` (`pack.$(key)` is the invalid reference). |
+
+Artifact `type` codes:
+- `1` - Entrypoint
+- `2` - Preload entrypoint
+- `3` - Contract
+
 ---
 
-### Eval Pack
+#### `slimecore:eval/pack`
 
 ### Eval Version Requirement
 
