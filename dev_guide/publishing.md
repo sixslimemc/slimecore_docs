@@ -34,7 +34,7 @@ Some publishing platforms (e.g. GitHub) provide easily predeterminable download 
 
 Shown above is the standard [shields.io](https://shields.io) badge that can be used to indicate a SlimeCore-loaded datapack. The version of the SlimeCore badge you use should match the version specified by your datapack's `loader_version` manifest key.
 
-A raw file containing just the badge can be found [here](../BADGE.md).
+A file containing just the badge can be found [here](../BADGE.md).
 
 > The specific version of the badge linked above corresponds to the SlimeCore version that these docs pertain to. See [releases](https://github.com/sixslimemc/slimecore_docs/releases) for all versions.
 
