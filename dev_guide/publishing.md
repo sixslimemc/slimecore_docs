@@ -1,8 +1,8 @@
 # Publishing
 
-SlimeCore supports a **decentralized** datapack publishing model, meaning you are free to use any platform or method to publish, present, and distribute your SlimeCore-loaded datapacks--as long as you can properly set the [`url`](#the-url-manifest-key) manifest key.
+SlimeCore supports a **fully decentralized** datapack publishing model, meaning you are free to use any platform or method to publish, present, and distribute your SlimeCore-loaded datapacks--as long as you can properly set the [`url`](#the-url-manifest-key) manifest key.
 
-That said, this page contains the guidelines that you should consider when publishing your datapack.
+That said, this page contains **guidelines** (not strict rules) that you should consider when publishing your datapack.
 
 - [General Guidelines](#general-guidelines)
     - [Setting `url`](#setting-url)
@@ -13,7 +13,7 @@ That said, this page contains the guidelines that you should consider when publi
 
 ## General Guidelines
 
-It is strongly advised to include the following in your datapack's primary information/landing page:
+You should include the following in your datapack's primary information/landing page:
 - The [SlimeCore badge](#the-slimecore-badge), or some indication that your datapack is SlimeCore-loaded (and the required SlimeCore version).
 - The datapack's display name ([`display.name`](./full_guide.md#display) manifest key).
 - The datapack's "identifier", in the format `<author_id>.<pack_id>`.
@@ -44,8 +44,6 @@ Below are guidelines for the following common publishing platforms:
 - Modrinth
 
 If you are unsure of which publishing platform to use, choosing one of these is recommended; GitHub generally has the most straightforward process.
-
-> To reiterate, these are **guidelines** intended to help you get started, not strict rules. You should present and publish your datapack as you see fit.
 
 ### GitHub
 
