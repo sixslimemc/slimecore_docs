@@ -1,16 +1,23 @@
 # Publishing
 
-Guidelines and information related to publishing SlimeCore-loaded datapacks.
+Information and guidelines related to publishing SlimeCore-loaded datapacks.
 
-- [Guidelines](#general-guidelines)
 - [The `url` Manifest Key](#the-url-manifest-key)
 - [The SlimeCore Badge](#the-slimecore-badge)
-- [Publishing With GitHub](#publishing-with-github)
-- [Publishing With Modrinth](#publishing-with-modrinth)
+- [General Guidelines](#general-guidelines)
+- [Publishing Platforms](#publishing-platforms)
 
-## Guidelines
+## Publishing Model
 
-SlimeCore supports a **decentralized** datapack publishing model, meaning you are free to use any platform or method to publish, present, and distribute your datapack, as long you can properly populate the [`url`](#the-url-manifest-key) manifest key.
+SlimeCore supports a fully **decentralized** datapack publishing model. The only strict requirement that SlimeCore enforces is that you must be able to properly set the [`url`](#the-url-manifest-key) manifest key for your datapack.
+
+Some publishing platforms (e.g. GitHub) give you control over direct download URLs, which makes setting `url` straightforward. However, some platforms only provide direct download URLs *after* release (making directly setting `url` infeasable)--if this is the case for your desired primary platform, consider the following options:
+- Use a service other than your primary platform to provide a controlled download/mirror URL (e.g. publish primarily on Modrinth, but use GitHub releases to provide download URLs).
+- Set `url` to a redirect URL that you control, then point the redirect to your datapack's actual direct download URL after releasing it. The redirect URL should only redirect *once*, and be active for at least as long as you intend the corresponding version of your datapack to be relevant.
+
+While you are free to use any platform or method to publish, present, and distribute your datapack, see [General Guidelines](#general-guidelines)
+
+## General Guidelines
 
 With that said, it is strongly recommended to include the following in your datapack's primary information/landing page:
 - The [SlimeCore badge](#the-slimecore-badge), or some indication that your datapack is SlimeCore-loaded (and the required SlimeCore version).
@@ -20,16 +27,6 @@ With that said, it is strongly recommended to include the following in your data
     - The datapack's dependencies, their version requirements, and their download (or versions/releases) links should be explicitly provided.
 
 See [Publishing Platforms](#publishing-platforms) for platform-specific guidelines.
-
-## The `url` Manifest Key
-
-*See [this section](./full_guide.md#url) for a general description of the `url` manifest key.*
-
-Due to the nature of the `url` manifest key, you must know in advance what your datapack's direct download URL will be before actually releasing it for download at said URL. This is a known pain point of SlimeCore, but providing a direct download link in-game greatly benefits the user and any datapack developer intending to use your datapack as a dependency.
-
-If your primary publishing platform gives you control over the direct download URL (e.g. [GitHub](#publishing-with-github)), then setting `url` is mostly straightforward. If not, the following options are recommended:
-- Use a service other than your primary publishing platform to provide/mirror downloads. (e.g. Release primarily on Modrinth but use GitHub releases to provide download URLs).
-- Set `url` to a redirect URL that you control, then make that URL redirect to your datapack's actual direct download URL after releasing it. The redirect URL should be active and working for at least as long as you intend the corresponding version of your datapack to be relevant.
 
 ## The SlimeCore Badge
 
@@ -53,7 +50,7 @@ If you are unsure of which publishing platform to use for your datapack(s), it i
 #### Repository Organization
 
 - One repository per datapack.
-- Your publishing GitHub profile/organization name should matche your [`author_id`](./full_guide.md#author_id)--though it is understood this is not always desireable.
+- Your publishing GitHub profile/organization name should matche your [`author_id`](./full_guide.md#author_id)--though it is understood this is not always individually desireable.
 - If your publishing profile/organization name *does* match your `author_id`, then the repository name should just be the datapack's [`pack_id`](./full_guide.md#pack_id); otherwise, the repository name should be in the format `<author_id>.<pack_id>`.
 - The contents of the repository should be the datapack itself (`pack.mcmeta` at the top level in the repository).
 
