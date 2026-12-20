@@ -16,7 +16,7 @@ The following sections describe function tags matching format `#slimecore:hook/.
 
 ### Hook Input
 
-Some hooks have input data that includes further details about events; such input data is stored in NBT storage location `slimecore:hook` `<base name>` as a struct with specified keys, to be read by functions added to the hook tag. Hook inputs are set by SlimeCore just before the hook is called and **MUST NOT** be modified.
+Some hooks have input data that includes further details about events; such input data is stored in NBT storage location `slimecore:hook` `<base name>` as a struct with specified keys--to be read by functions added to the hook tag. Hook inputs are set by SlimeCore just before the hook is called and **MUST NOT** be modified.
 
 hook inputs are described on this page with tables like so:
 
@@ -298,7 +298,7 @@ The following sections describe functions matching format `slimecore:.../<base n
 
 ### Function Input & Output
 
-Some functions take input via NBT storage location `slimecore:in` `<base name>` as a struct with specified keys, to be set before the function is called. All input keys without a default value **MUST** be set before calling the corresponding function.
+Some functions take input via NBT storage location `slimecore:in` `<base name>` as a struct with specified keys--to be set before the function is called. All input keys without a default value **MUST** be set before calling the corresponding function.
 
 Function inputs are described on this page with tables like so:
 
@@ -307,7 +307,7 @@ Function inputs are described on this page with tables like so:
 | `baz` | String | Example description for baz. | *(required)* |
 | `qux` | Int | Example description for qux. | `1` |
 
-Some functions provide output via NBT storage location `slimecore:out` `<base name>` as a struct with specified keys, to be read after the function is called.
+Some functions provide output via NBT storage location `slimecore:out` `<base name>` as a struct with specified keys--to be read after the function is called.
 
 Function outputs are described on this page with tables like so:
 
