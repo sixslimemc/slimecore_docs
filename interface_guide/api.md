@@ -18,7 +18,7 @@ The following sections describe function tags matching format `#slimecore:hook/.
 
 Some hooks have input data that includes further details about events; such input data will always be a struct at NBT storage `slimecore:hook` `<base name>`. Hook inputs are set by SlimeCore just before the hook is called and **MUST NOT** be modified.
 
-These inputs are described using tables like so:
+hook inputs are described by this page with tables like so:
 
 **Input:**
 | Key | Type | Description |
