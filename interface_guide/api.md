@@ -298,7 +298,7 @@ The following sections describe functions provided matching format `slimecore:..
 
 ### Function Input
 
-Each function takes input via NBT storage location `slimecore:in` `<base name>` (given the function format `slimecore:.../<base name>`) as a struct with specified keys, set before the function itself is called. All input keys without a default value **MUST** be set before calling the corresponding function
+These functions take input via NBT storage location `slimecore:in` `<base name>` as a struct with specified keys, set before the function itself is called. All input keys without a default value **MUST** be set before calling the corresponding function
 hook inputs are described on this page with tables like so:
 
 ## Explicit Rebuild Function
