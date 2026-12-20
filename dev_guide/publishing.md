@@ -82,8 +82,8 @@ If you are unsure of which publishing platform to use, it is recommended to use 
     - If using the release format specified [above](#releases): `https://github.com/<profile>/<repo>/releases/download/v<major version>.<minor version>.<patch version>/<author id>.<pack id>.<major version>.<minor version>.<patch version>.zip`.
     - If not, the general direct download URL format for GitHub releases is: `https://github.com/<username/org>/<repo>/releases/download/<tag>/<file>`
 - [`display.links.info`](./full_guide.md#display):
-    - If your datapack repository has a wiki as described above: `https://github.com/<profile>/<repo>/wiki`.
-    - If it does not, link to the main repository page (`https://github.com/<profile>/<repo>`) or your external information page.
+    - If using a GitHub wiki page as specified [above](#wiki-page): `https://github.com/<profile>/<repo>/wiki`.
+    - If not: link to the main repository page (`https://github.com/<profile>/<repo>`) or your external information page.
 - [`display.links.author`](./full_guide.md#display): `https://github.com/<profile>`
 - [`display.links.versions`](./full_guide.md#display): `https://github.com/<profile>/<repo>/releases`
 
