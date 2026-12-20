@@ -1,4 +1,4 @@
-# Publishing
+# Publishing Guidelines
 
 SlimeCore supports a **fully decentralized** datapack publishing model, meaning that developers are free to use any platform or method to publish, present, and distribute SlimeCore-loaded datapacks--as long the datapacks' [manifest](./full_guide.md#the-manifest) is properly set.
 
@@ -16,7 +16,7 @@ That said, this page contains **guidelines** (not strict rules) to consider when
 You should include the following in your datapack's primary information/landing page:
 - The [SlimeCore badge](#the-slimecore-badge), or some indication that your datapack is SlimeCore-loaded (and the required SlimeCore version).
 - The datapack's display name ([`display.name`](./full_guide.md#display) manifest key).
-- The datapack's "identifier", in the format `<author_id>.<pack_id>`.
+- The datapack's "technical identifier", in the format `<author_id>.<pack_id>`.
 - If the datapack is intended as a [SlimeCore frontend](../admin_guide/key_concepts.md#frontend-datapacks):
     - The datapack's dependencies, their version requirements, and their download (or versions/releases) links should be explicitly provided.
 
