@@ -38,8 +38,8 @@ The badge can be copied-and-pasted from [here](../BADGE.md). \
 ## Platform-Specific Guidelines
 
 Below are guidelines for the following common publishing platforms:
-- GitHub
-- Modrinth
+- [GitHub](#github)
+- [Modrinth](#modrinth)
 
 If you are unsure of which publishing platform to use, choosing one of these is recommended; GitHub generally has the most straightforward process.
 
@@ -48,8 +48,8 @@ If you are unsure of which publishing platform to use, choosing one of these is 
 #### Repository Organization
 
 - One repository per datapack.
-- Your publishing GitHub profile/organization name should matche your [`author_id`](./full_guide.md#author_id)--though it is understood this is not always individually desireable.
-- If your publishing profile/organization name *does* match your `author_id`, then the repository name should just be the datapack's [`pack_id`](./full_guide.md#pack_id); otherwise, the repository name should be in the format `<author_id>.<pack_id>`.
+- Your publishing GitHub profile/organization name should match your [`author_id`](./full_guide.md#author_id) *(though it is understood this is not always desireable)*.
+- If your publishing profile/organization name does match your `author_id`, then the repository name should just be the datapack's [`pack_id`](./full_guide.md#pack_id); otherwise, the repository name should be in the format `<author_id>.<pack_id>`.
 - The contents of the repository should be the datapack itself (`pack.mcmeta` at the top level in the repository).
 
 #### README.md
@@ -80,7 +80,7 @@ If you are unsure of which publishing platform to use, choosing one of these is 
     - If not, the general direct download URL format for GitHub releases is: `https://github.com/<username/org>/<repo>/releases/download/<tag>/<file>`
 - [`display.links.info`](./full_guide.md#display):
     - If using a GitHub wiki page as specified [above](#wiki-page): `https://github.com/<profile>/<repo>/wiki`.
-    - If not: `https://github.com/<profile>/<repo>` (repository main page), or your external information page.
+    - Alternatively: `https://github.com/<profile>/<repo>` (repository main page), or an external information page.
 - [`display.links.author`](./full_guide.md#display): `https://github.com/<profile>` (your GitHub profile page)
 - [`display.links.versions`](./full_guide.md#display): `https://github.com/<profile>/<repo>/releases` (repository releases page)
 
