@@ -298,7 +298,7 @@ The following sections describe functions matching format `slimecore:.../<base n
 
 ### Function Input & Output
 
-Some functions take input via NBT storage location `slimecore:in` `<base name>` as a struct with specified keys--to be set before the function is called. All input keys without a default value **MUST** be set before calling the corresponding function. Function input is cleared after each corresponding function call.
+Some functions take input via NBT storage location `slimecore:in` `<base name>` as a struct with specified keys--to be set before the function is called. All input keys without a default value **MUST** be set before calling the corresponding function. Function input is automatically cleared after its corresponding function is called.
 
 Function inputs are described on this page with tables like so:
 
