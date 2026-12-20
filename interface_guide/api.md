@@ -316,7 +316,7 @@ Function outputs are described on this page with tables like so:
 | `baz` | String | Example description for baz. | 
 | `qux` | Int | Example description for qux. |
 
-For function `slimecore:foo/bar` for instance, you could call it like so:
+For using function `slimecore:foo/bar` for instance, the calling process would be like so:
 
 ```mcfunction
 # set input(s)
