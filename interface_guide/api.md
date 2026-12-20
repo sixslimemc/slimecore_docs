@@ -16,15 +16,15 @@ The following sections describe function tags matching format `#slimecore:hook/.
 
 ### Hook Input
 
-Some hooks have input data that includes further details about events; such input data will always be a struct at NBT storage `slimecore:hook` `<base name>`. Hook inputs are set by SlimeCore just before the hook is called and **MUST NOT** be modified.
+Some hooks have input data that includes further details about events; such input data is stored in NBT storage location `slimecore:hook` `<base name>` as a struct with specified keys, to be read by functions added to the hook tag. Hook inputs are set by SlimeCore just before the hook is called and **MUST NOT** be modified.
 
 hook inputs are described on this page with tables like so:
 
 **Input:**
 | Key | Type | Description |
 | :-- | :-- | :-- |
-| `baz` | String | Example key description for baz. | 
-| `qux` | String | Example key description for qux. | 
+| `baz` | String | Example description for baz. | 
+| `qux` | String | Example description for qux. | 
 
 If this input table was for hook `#slimecore:hook/foo/bar` for instance, you would read these inputs with:
 
@@ -294,12 +294,46 @@ data get storage slimecore:data slimecore
 
 ## Functions
 
-The following sections describe functions provided matching format `slimecore:.../<base name>`, but not `slimecore:_/...` (private functions) or `slimecore:-/...` (user functions). Datapacks may freely call these functions.
+The following sections describe functions matching format `slimecore:.../<base name>`, excluding those that match `slimecore:_/...` (private/internal functions) or `slimecore:-/...` (user functions). Datapacks may freely call these functions.
 
 ### Function Input
 
-These functions take input via NBT storage location `slimecore:in` `<base name>` as a struct with specified keys, set before the function itself is called. All input keys without a default value **MUST** be set before calling the corresponding function
-hook inputs are described on this page with tables like so:
+Some functions take input via NBT storage location `slimecore:in` `<base name>` as a struct with specified keys, to be set before the function is called. All input keys without a default value **MUST** be set before calling the corresponding function.
+
+Function inputs are described on this page with tables like so:
+
+| Key | Type | Description | Default Value |
+| :-- | :-- | :-- | :-- |
+| `baz` | String | Example description for baz. | *(required)* |
+| `qux` | Int | Example description for qux. | `1` |
+
+If this input table was for function `slimecore:foo/bar` for instance, you would set these inputs like:
+
+```mcfunction
+# set inputs:
+data modify storage slimecore:in bar.<key> set <...>
+# call function:
+function slimecore:foo/bar
+```
+### Function Output
+
+Some functions provide output via NBT storage location `slimecore:out` `<base name>` as a struct with specified keys, to be read after the function is called.
+
+Function outputs are described on this page with tables like so:
+
+| Key | Type | Description |
+| :-- | :-- | :-- | :-- |
+| `baz` | String | Example description for baz. | 
+| `qux` | Int | Example description for qux. |
+
+If this output table was for function `slimecore:foo/bar` for instance, you would set these output like:
+
+```mcfunction
+# call function:
+function slimecore:foo/bar
+# read outputs:
+data get storage slimecore:out bar.<key>
+```
 
 ## Explicit Rebuild Function
 
