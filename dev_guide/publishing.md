@@ -14,11 +14,11 @@ That said, this page contains **guidelines** (not strict rules) to consider when
 ## General Guidelines
 
 You should include the following in your datapack's primary information/landing page:
-- The [SlimeCore badge](#the-slimecore-badge), or some indication that your datapack is SlimeCore-loaded (and the required SlimeCore version).
+- The [SlimeCore badge](#the-slimecore-badge), or some indication that the datapack is SlimeCore-loaded (and the required SlimeCore version).
 - The datapack's display name ([`display.name`](./full_guide.md#display) manifest key).
 - The datapack's "technical identifier", `<author_id>.<pack_id>`.
 - If the datapack is intended as a [SlimeCore frontend](../admin_guide/key_concepts.md#frontend-datapacks):
-    - The datapack's dependencies, their version requirements, and their download links should be explicitly provided.
+    - The datapack's dependencies, their version requirements, and their download links. *(If the user is installing your datapack as a frontend, it is likely that they do not have an existing frontend installed to provide such information on failed rebuild.)*
 
 See [this section](#platform-specific-guidelines) for platform-specific guidelines.
 
