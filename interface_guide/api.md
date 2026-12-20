@@ -221,6 +221,10 @@ This data is world-specific; it may differ between worlds regardless of if they 
 
 **Path:** `world`
 
+```mcfunction
+data get storage slimecore:data world.<key>
+```
+
 **Update Time:** on world reload.
 
 | Key | Type | Description |
@@ -235,6 +239,10 @@ This data is world-specific; it may differ between worlds regardless of if they 
 This data is only present when safe mode is enabled.
 
 **Path:** `world.safe_mode`
+
+```mcfunction
+data get storage slimecore:data world.safe_mode.<key>
+```
 
 **Update Time:** on world reload.
 
@@ -274,6 +282,10 @@ The (pseudo-)manifest of SlimeCore itself.
 This manifest is informational and does not actually function within builds.
 
 **Path:** `slimecore`
+
+```mcfunction
+data get storage slimecore:data slimecore
+```
 
 ## Explicit Rebuild Function
 
