@@ -11,14 +11,14 @@ Information and guidelines related to publishing SlimeCore-loaded datapacks.
 
 SlimeCore supports a fully **decentralized** datapack publishing model, meaning you are free to use any platform or method to publish, present, and distribute your datapacks--as long as you can properly set the [`url`](#the-url-manifest-key) manifest key.
 
-That said, it is strongly recommended to include the following in your datapack's primary information/landing page:
+That said, it is strongly advised to include the following in your datapack's primary information/landing page:
 - The [SlimeCore badge](#the-slimecore-badge), or some indication that your datapack is SlimeCore-loaded (and the required SlimeCore version).
 - The datapack's display name ([`display.name`](./full_guide.md#display) manifest key).
 - The datapack's "identifier", in the format `<author_id>.<pack_id>`.
 - If the datapack is intended as a [SlimeCore frontend](../admin_guide/key_concepts.md#frontend-datapacks):
     - The datapack's dependencies, their version requirements, and their download (or versions/releases) links should be explicitly provided.
 
-See [Publishing Platforms](#publishing-platforms) for platform-specific guidelines.
+See [this section](#platform-specific-guidelines) for platform-specific guidelines.
 
 ### Setting `url`
 
@@ -28,20 +28,20 @@ Some publishing platforms (e.g. GitHub) give you control over direct download UR
 - Use a service other than your primary platform to provide a controlled download/mirror URL (e.g. publish primarily on Modrinth, but use GitHub releases to provide download URLs).
 - Set `url` to a redirect URL that you control, then point the redirect to your datapack's actual direct download URL after releasing it. The redirect URL should only redirect *once*, and be active for at least as long as you intend the corresponding version of your datapack to be relevant.
 
-## The SlimeCore Badge
+### The SlimeCore Badge
 
 The SlimeCore badge is a simple markdown badge that is used to indicate that your datapack is SlimeCore-loaded, as well as the SlimeCore version required to load it. The version of the SlimeCore badge used should match the version specified by your datapack's `loader_version` manifest key. 
 
 The badge can be copied-and-pasted from [here](../BADGE.md). \
 *The version of this badge will correspond to the SlimeCore version that these docs pertain to; see [releases](https://github.com/sixslimemc/slimecore_docs/releases) for all versions.*
 
-## Publishing Platforms
+## Platform-Specific Guidelines
 
 Below are guidelines for the following common publishing platforms:
 - GitHub
 - Modrinth
 
-If you are unsure of which publishing platform to use for your datapack(s), it is recommended to use one of these.
+If you are unsure of which publishing platform to use, it is recommended to use one of these.
 
 > To re-iterate, these are **guidelines** intended to help you get started, not strict rules. You should present and publish your datapack as you see fit.
 
@@ -63,26 +63,32 @@ If you are unsure of which publishing platform to use for your datapack(s), it i
     - If the datapack is intended as a [SlimeCore frontend](../admin_guide/key_concepts.md#frontend-datapacks):
         - Dependencies, their versions, and download/version links should be explicitly provided.
 
-#### Info/Wiki Page
-- Datapack repositories should have a [Wiki Page](https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages), and the datapack's [`display.links.info`](./full_guide.md#display) manifest key should point to this page.
-- For datapacks with minimal docs/info needs, it may be sufficient to instead include such information entirely within the `README.md` file.
+#### Wiki Page
+- Datapack repositories should have a [GitHub wiki page](https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages) that serves as your datapack's main docs/information page.
+    - Note that GitHub wiki page are their own repositories and are tracked independently of the original datapack's repository. If your datapack has significant differences between versions, your wiki should indicate what information is relevant to which datapack version.
+- Alternatively, for datapacks with minimal docs/info needs, it may be sufficient to include such information entirely within the `README.md` file.
 
 
 #### Releases
 - Each public version of the datapack should have its own GitHub tagged release.
 - Both the tag and release names should be in the format `v<major version>.<minor version>.<patch version>`.
 - The "binary" attached to the release should be the zipped datapack with the name matching `<author id>.<pack id>.<major version>.<minor version>.<patch version>.zip`
-    - This zip file should function correctly if put directly in a world's `datapacks/` folder; it should not have to be extracted.
-    - The zip file should include things like the `README.md`, `docs/`, and `LICENSE.md` if applicable.
+    - This zip file should function as a datapack itself if put directly in a world's `datapacks/` folder; it should not have to be extracted.
+    - The zip file should include things like the `README.md` and `LICENSE` if applicable.
 - The supported [pack format](https://minecraft.wiki/w/Pack_format) range should be indicated in release descriptions.
 
 #### Manifest Data
-- If using the recommended release format specified [above](#releases), the manifest [`url`](./full_guide.md#url) key should match the format `https://github.com/<username/org>/<repo>/releases/download/v<major version>.<minor version>.<patch version>/<author id>.<pack id>.<major version>.<minor version>.<patch version>.zip`.
-- Unless you have a dedicated alternative, the [`display.links.info`](./full_guide.md#display) manifest key should point to the repository's main page (`https://github.com/<username/org>/<repo>`).
-- The [`display.links.versions`](./full_guide.md#display) manifest key should point to the repository's "releases" page (`https://github.com/<username/org>/<repo>/releases`).
+- [`url`](./full_guide.md#url):
+    - If using the release format specified [above](#releases): `https://github.com/<profile>/<repo>/releases/download/v<major version>.<minor version>.<patch version>/<author id>.<pack id>.<major version>.<minor version>.<patch version>.zip`.
+    - If not, the general direct download URL format for GitHub releases is: `https://github.com/<username/org>/<repo>/releases/download/<tag>/<file>`
+- [`display.links.info`](./full_guide.md#display):
+    - If your datapack repository has a wiki as described above: `https://github.com/<profile>/<repo>/wiki`.
+    - If it does not, link to the main repository page (`https://github.com/<profile>/<repo>`) or your external information page.
+- [`display.links.author`](./full_guide.md#display): `https://github.com/<profile>`
+- [`display.links.versions`](./full_guide.md#display): `https://github.com/<profile>/<repo>/releases`
 
 #### Alternative `url` Values
-- If for whatever reason you do not use the release format specified [above](#releases), the general format of GitHub release direct download URLs are `https://github.com/<username/org>/<repo>/releases/download/<tag>/<file>`
+- If for whatever reason you do not use the release format specified [above](#releases), the general format of GitHub release direct download URLs are 
 
 ## Publishing With Modrinth
 
