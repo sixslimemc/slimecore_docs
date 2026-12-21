@@ -10,6 +10,44 @@
 
 ### Safe Mode
 
+## Configuration
+
+SlimeCore can be configured by modifying the data in the NBT storage location `slimecore:config`. The following sections describe each key inside `slimecore:config` and what behavior it configures.
+
+### `path_overrides`
+
+**Type:** `struct`
+
+**Default Value:** `{}`
+
+Sets the world's [path overrides](../admin_guide/key_concepts.md#path-overriding).
+
+A path override *overrides* the [standard datapack path](../admin_guide/key_concepts.md#datapack-paths) search behavior of SlimeCore for a given pack ID, instead explicitly providing a fixed datapack path for that pack ID.
+
+Each key-value pair in this struct represents one override, where the key is the pack ID of a datapack, and the value is the fixed datapack path.
+
+### `explicit_rebuild_only`
+
+**Type:** `bool`
+
+**Default Value:** `false`
+
+If set to true, SlimeCore will not automatically rebuild on reload--only on explicit rebuild.
+
+### `build_time_gamerules`
+
+**Type:** `struct`
+
+**Default Value:** *(See below)*
+
+SlimeCore will temporarily set gamerules to these values during a rebuild.
+
+This struct supports following keys:
+| Key | Type | Description | Default Value |
+| :-- | :-- | :-- | :-- |
+| `max_command_forks` | `Int` | Value for `max_command_forks` gamerule. | `2147483647` |
+| `max_command_sequence_length` | `Int` | Value for `max_command_sequence_length` gamerule. | `2147483647` |
+
 ## Hooks
 
 The following sections describe function tags matching format `#slimecore:hook/.../<base name>` referred to as **hooks** that are called automatically during key events. Datapacks may freely add their own functions to hook tags, but **MUST NOT** call the hook tags themselves.
@@ -583,7 +621,7 @@ Evaluates whether a version fulfills a version requirement.
 **Output:**
 | Key | Type | Description |
 | :-- | :-- | :-- |
-| `result.success` | `true` | Present only if the version does fulfill the version requirement. |
+| `result.success` | `true` | Present only if the version fulfills the version requirement. |
 | `result.error` | *(See below)* | Present only if the version does not fulfill the version requirement. |
 
 ##### `result.error`
@@ -604,12 +642,8 @@ If present, `version.minor` was less than `requirement.minor`. Contains the same
 
 ###### `dev_minor_not_equal_to`
 
-If present, `version.major` and `requirement.major` are 0, but `version.minor` was not equal to `requirement.minor`. Contains the same value as `requirement.minor`.
+If present, `version.major` and `requirement.major` are `0`, but `version.minor` was not equal to `requirement.minor`. Contains the same value as `requirement.minor`.
 
 **Type:** Int
 
 ---
-
-## Configuration
-
-###
