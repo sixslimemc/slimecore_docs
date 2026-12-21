@@ -392,12 +392,12 @@ Evaluates a [build](#build-data) from a set of pack manifests.
 **Output:**
 | Key | Type | Description |
 | :-- | :-- | :-- |
-| `result.success` | *(matches [build data](#build-data))* (or none) | Present only if the build succeeded; contains the build. |
-| `result.error` | *(See below)* | Present only if the build failed. |
+| `result.success` | *(matches [build data](#build-data))* (or none) | Present only if the input packs result in a valid build; contains the build. |
+| `result.error` | *(See below)* | Present only if the input packs result in an invalid build. |
 
 ##### `result.error`
 
-`result.error` can have any of the following keys based on the type of rebuild error that occurred, containing information about the error (`result.error.<key>`).
+`result.error` can have any of the following keys based on the type of build error, containing information about the error (`result.error.<key>`).
 
 ###### `invalid_packs`
 
@@ -513,8 +513,102 @@ Evaluates the validity of a pack manifest.
 
 ##### `result.error`
 
-`result.error
+`result.error` can have any of the following keys based on the type of evaluation error, containing information about the error (`result.error.<key>`).
+
+###### `invalid_pack_references`
+
+If present, the manifest contains at least one reference to another pack that is not specified as a dependency.
+
+**Type:** List of structs; each element represents an invalid reference and has keys:
+| Key | Type | Description |
+| :-- | :-- | :-- |
+| `reference` | `{pack_ref: PackID, id: ArtifactID}` | The invalid reference, where `pack_ref` is is the pack ID of the referenced pack, and `id` is the artifact's ID, if referencing an artifact (entrypoint, preload entrypoint, contract). |
+| `key` | String | The location of the invalid reference within the input manifest (`pack.$(key)`). |
+
+###### `duplicate_ids`
+
+If present, the manifest contained at least one instance where a list's elements was supposed to be unique by some key/ID, but they were not.
+
+**Type:** List of structs; each element represents a list that had duplicated elements and has keys:
+| Key | Type | Description |
+| :-- | :-- | :-- |
+| `id` | String | The key that the list's elements were supposed to be unique by (`<element>.$(id)`). |
+| `in` | String | The location of the list within the input manifest (`pack.$(in)`). |
+
+###### `invalid_urls`
+
+If present, the manifest contained at least one invalid URL where a valid URL was expected.
+
+**Type:** List of structs; each element represents an invalid URL and has keys:
+| Key | Type | Description |
+| :-- | :-- | :-- |
+| `key` | String | The location of the invalid URL within the input manifest (`pack.$(key)`). |
+
+###### `invalid_dependencies`
+
+If present, the manifest has at least one invalid element in its [`dependencies`](../dev_guide/full_guide.md#dependencies-1).
+
+**Type:** List of structs; each element represents an invalid element within `dependencies` and has keys:
+| Key | Type | Description |
+| :-- | :-- | :-- |
+| `index` | Int | The index within `pack.dependencies` this entry represents (`pack.dependencies[<index>]`). |
+| `reason` | *(See below)* | The reason this dependency is invalid. |
+
+`reason` can have the keys:
+| Key | Type | Description |
+| :-- | :-- | :-- |
+| `invalid_download_url` | `true` | Present only if the dependency did not have a valid URL in its `download.url`. |
+| `invalid_download_version` | *(matches `result.error` output key of [`slimecore:eval/version_req`](#slimecoreevalversion_req))* | Present only if the dependency's `download.version` did not fulfill the version requirement specified by its `version`. Contains the version evaluation error. |
+
+###### `incompatible_loader_version`
+
+If present, the installed SlimeCore version does not fulfill the manifest's `loader_version` requirement. Contains the version requirement evaluation error.
+
+**Type:** *(matches `result.error` output key of [`slimecore:eval/version_req`](#slimecoreevalversion_req))*
+
+---
+
 #### `slimecore:eval/version_req`
+
+Evaluates whether a version fulfills a version requirement.
+
+*Follows [semantic versioning](https://semver.org).*
+
+**Input:**
+| Key | Type | Description | Default Value |
+| :-- | :-- | :-- | :-- |
+| `version` | `{major: Int, minor: Int, patch: Int}` | The version. | *(required)* |
+| `requirement` | `{major: Int, minor: Int}` | The version requirement. | *(required)* |
+
+**Output:**
+| Key | Type | Description |
+| :-- | :-- | :-- |
+| `result.success` | `true` | Present only if the version does fulfill the version requirement. |
+| `result.error` | *(See below)* | Present only if the version does not fulfill the version requirement. |
+
+##### `result.error`
+
+`result.error` can have any of the following keys based on the evalution error, containing information about the error (`result.error.<key>`).
+
+###### `major_not_equal_to`
+
+If present, `version.major` was not equal to `requirement.major`. Contains the same value as `requirement.major`.
+
+**Type:** Int
+
+###### `minor_less_than`
+
+If present, `version.minor` was less than `requirement.minor`. Contains the same value as `requirement.minor`.
+
+**Type:** Int
+
+###### `dev_minor_not_equal_to`
+
+If present, `version.major` and `requirement.major` are 0, but `version.minor` was not equal to `requirement.minor`. Contains the same value as `requirement.minor`.
+
+**Type:** Int
+
+---
 
 ## Configuration
 
