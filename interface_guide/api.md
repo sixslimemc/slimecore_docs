@@ -12,7 +12,7 @@
 
 ## Configuration
 
-SlimeCore can be configured by modifying the data in the NBT storage location `slimecore:config`. The following sections describe each key inside `slimecore:config` and what behavior it configures.
+The following sections describe keys within NBT storage location `slimecore:config` which can be modified directly to configure SlimeCore behavior.
 
 ### `path_overrides`
 
