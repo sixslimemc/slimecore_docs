@@ -384,6 +384,11 @@ Functions that do pure input-to-output evaluation (does not trigger SlimeCore ev
 
 Evaluates a [build](#build-data) from a set of pack manifests.
 
+**Input:**
+| Key | Type | Description | Default Value |
+| :-- | :-- | :-- | :-- |
+| `packs` | List of (pack manifest) | The pack manifests that would be in the build. | *(Required)* |
+
 **Output:**
 | Key | Type | Description |
 | :-- | :-- | :-- |
@@ -404,7 +409,7 @@ If present, one or more input pack manifests were invalid.
 | `pack` | (Invalid pack manifest) | The invalid pack manifest. |
 | `error` | *(matches `result.error` output key of [`slimecore:eval/pack`](#slimecoreevalpack))* | The manifest evaluation error. |
 
-##### `packs_with_invalid_references`
+###### `packs_with_invalid_references`
 
 If present, there was at least one instance where a pack referenced an artifact (entrypoint, preload entrypoint, or contract) that would not have existed within the build.
 
@@ -419,7 +424,7 @@ Artifact `type` codes:
 - `2` - Preload entrypoint
 - `3` - Contract
 
-##### `duplicate_pack_ids`
+###### `duplicate_pack_ids`
 
 If present, there was at least one instance of multiple packs sharing the same `pack_id`.
 
@@ -429,7 +434,7 @@ If present, there was at least one instance of multiple packs sharing the same `
 | `pack_id` | String (pack ID) | The shared pack ID. |
 | `packs` | List of (pack manifest) | The pack manifests that share the pack ID. |
 
-##### `unfulfilled_dependencies`
+###### `unfulfilled_dependencies`
 
 If present, there was at least one instance where a dependency was not fulfilled.
 
@@ -440,14 +445,14 @@ If present, there was at least one instance where a dependency was not fulfilled
 | `dependency` | *(matches element of [`dependencies`](../dev_guide/full_guide.md#dependencies-1) manifest key)* | The dependency. |
 | `reason` | *(See below)* | Information about the reason why the dependency is unfulfilled. |
 
-###### `reason`
+`reason` can have the keys:
 | Key | Type | Description |
 | :-- | :-- | :-- |
-| `not_present` | String (pack ID) | Only present if there was no input pack that matched `dependency.pack_id`. Contains the same value as `dependency.pack_id`. |
-| `incompatible_version` | *(matches `result.error` output key of [`slimecore:eval/version_req`](#slimecoreevalversion_req))* (or none) | Only present if there was an input pack that would otherwise satisfy the dependency, but had an incompatible version. |
-| `author_mismatch` | `{expected: String, got: String}` | Only present if there was an input pack that matched the `pack_id` of the dependency, but not the `author_id`. `expected` contains the same value as `dependency.author_id`, `got` contains the `author_id` of the mismatched input pack. |
+| `not_present` | String (pack ID) | Present only if there was no input pack that matched `dependency.pack_id`. Contains the same value as `dependency.pack_id`. |
+| `incompatible_version` | *(matches `result.error` output key of [`slimecore:eval/version_req`](#slimecoreevalversion_req))* | Present only if there was an input pack that would otherwise satisfy the dependency, but had an incompatible version. |
+| `author_mismatch` | `{expected: String, got: String}` | Present only if there was an input pack that matched the `pack_id` of the dependency, but not the `author_id`. `expected` contains the same value as `dependency.author_id`, `got` contains the `author_id` of the mismatched input pack. |
 
-##### `oversatisfied_contracts`
+###### `oversatisfied_contracts`
 
 If present, there was at least one instance where a contract was satisfied by multiple packs.
 
@@ -457,7 +462,7 @@ If present, there was at least one instance where a contract was satisfied by mu
 | `contract` | `{pack_ref: PackID, id: ContractID}` | The oversatisfied contract, where `pack_ref` is the pack ID that declared the contract and `id` is the contract's ID. |
 | `satisfiers` | List of `{pack_ref: PackID}` | The packs that satisfy the contract. Each element represents a pack, where `pack_ref` is the pack ID. |
 
-##### `unsatisfied_contracts`
+###### `unsatisfied_contracts`
 
 If present, there was at least one instance where a contract was not satisfied by any pack.
 
@@ -467,7 +472,7 @@ If present, there was at least one instance where a contract was not satisfied b
 | `pack_ref` | String (pack ID) | The pack ID of the pack that declared the contract. |
 | `id` | String (contract ID) | The ID of the contract. |
 
-##### `dependency_cycles`
+###### `dependency_cycles`
 
 If present, there was at least one dependency cycle within input packs (e.g. A depends on B, B depends on C, C depends A, creating a cycle).
 
@@ -476,7 +481,7 @@ If present, there was at least one dependency cycle within input packs (e.g. A d
 | :-- | :-- | :-- |
 | `cycle` | List of `{pack_ref: PackID}` | The dependency cycle. Each element represents a pack; where `pack_ref` is the pack ID of the pack. Index `N` depends on index `(N+1) % len`; index `0` is arbitrary. |
 
-##### `entrypoint_order_conflicts`
+###### `entrypoint_order_conflicts`
 
 If present, there was at least one instance where a group of entrypoints had ordering specifications that were impossible to fulfill.
 
@@ -485,14 +490,30 @@ If present, there was at least one instance where a group of entrypoints had ord
 | :-- | :-- | :-- |
 | `conflicting_group` | List of `{pack_ref: PackID, id: EntrypointID}` | The conflicting group; each element represents an entrypoint; where `pack_ref` is the pack ID of the pack that declared the entrypoint, and `id` is the entrypoint's ID. |
 
-##### `preload_entrypoint_order_conflicts`
+###### `preload_entrypoint_order_conflicts`
 
-*The same as [`entrypoint_order_conflicts`](#entrypoint_order_conflicts), but applies to preload entrypoints.*
+*The same as [`entrypoint_order_conflicts`](#entrypoint_order_conflicts), but for preload entrypoints.*
 
 ---
 
 #### `slimecore:eval/pack`
 
+Evaluates the validity of a pack manifest.
+
+**Input:**
+| Key | Type | Description | Default Value |
+| :-- | :-- | :-- | :-- |
+| `pack` | (Pack manifest) | The pack manifest to evaluate. | *(Required)* |
+
+**Output:**
+| Key | Type | Description |
+| :-- | :-- | :-- |
+| `result.success` | `true` | Present only if the input pack manifest is valid. |
+| `result.error` | *(See below)* | Present only if the input pack manifest is invalid. |
+
+##### `result.error`
+
+`result.error
 #### `slimecore:eval/version_req`
 
 ## Configuration
