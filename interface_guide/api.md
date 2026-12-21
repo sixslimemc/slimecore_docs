@@ -12,7 +12,7 @@
 
 ## Configuration
 
-The following sections describe keys within NBT storage location `slimecore:config` which can be modified to configure SlimeCore behavior. These values are intended to be decided by users/world-admins, not by any datapack.
+The following sections describe keys within NBT storage location `slimecore:config`, which can be modified to configure SlimeCore behavior. These values are intended to be decided by users/world-admins, not by any datapack.
 
 ### `path_overrides`
 
@@ -32,7 +32,7 @@ Each key-value pair in this struct represents one override, where the key is the
 
 **Default Value:** `false`
 
-If set to true, SlimeCore will only rebuild explicitly and will not rebuild automatically on reload.
+If set to true, SlimeCore will not trigger automatic rebuilds upon reloads.
 
 ### `build_time_gamerules`
 
@@ -42,7 +42,7 @@ If set to true, SlimeCore will only rebuild explicitly and will not rebuild auto
 
 SlimeCore will temporarily set gamerules to these values during a rebuild.
 
-This struct supports following keys:
+This struct has following keys:
 | Key | Type | Description | Default Value |
 | :-- | :-- | :-- | :-- |
 | `max_command_forks` | `Int` | Value for `max_command_forks` gamerule. | `2147483647` |
